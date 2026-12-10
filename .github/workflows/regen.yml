@@ -21,6 +21,7 @@ jobs:
     with:
       spec_sha: ${{ inputs.spec_sha }}
       release: ${{ inputs.release }}
+      spec-repo: akeylesslabs/akeyless-go
       source-input: akeyless-terraform-resources
       generate: generate
     secrets:
