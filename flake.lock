@@ -3,11 +3,11 @@
     "akeyless-terraform-resources": {
       "flake": false,
       "locked": {
-        "lastModified": 1796865097,
-        "narHash": "sha256-uuSdFsYdbunE8KGQxSy3OZaOQTWJzr5FKBRZdXQ+K88=",
+        "lastModified": 1796878084,
+        "narHash": "sha256-t3BCktjR252g2+DabBqgP9a12Do5riXItj3lnUqopPo=",
         "owner": "pleme-io",
         "repo": "akeyless-terraform-resources",
-        "rev": "30bad59130ba298099df8e0b86436109f4a69e5d",
+        "rev": "a2ef69810dcf033fad81f67c808bb8a80e9529a5",
         "type": "github"
       },
       "original": {
