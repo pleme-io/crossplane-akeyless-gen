@@ -78,6 +78,9 @@ type PkiCertIssuerParameters struct {
 	// Enable ACME protocol
 	// +optional
 	EnableAcme *bool `json:"enable_acme,omitempty"`
+	// If set, the cert issuer will support the scep protocol
+	// +optional
+	EnableScep *bool `json:"enable_scep,omitempty"`
 	// How many days before the expiration of the certificate would you like to be notified.
 	// +optional
 	ExpirationEventIn *string `json:"expiration_event_in,omitempty"`
@@ -124,6 +127,12 @@ type PkiCertIssuerParameters struct {
 	// Province for issued certificate
 	// +optional
 	Province *string `json:"province,omitempty"`
+	// SCEP challenge type. Only static is supported in this stage
+	// +optional
+	ScepChallengeType *string `json:"scep_challenge_type,omitempty"`
+	// SCEP static challenge password. Request-only; never returned by Describe
+	// +optional
+	ScepPassword *string `json:"scep_password,omitempty"`
 	// Number of days before expiration to renew certificates
 	// +optional
 	ScheduledRenew *int64 `json:"scheduled_renew,omitempty"`
@@ -134,6 +143,9 @@ type PkiCertIssuerParameters struct {
 	// +optional
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	SignerKeyName *string `json:"signer_key_name,omitempty"`
+	// If set, separates the leaf certificate from the certificate chain.
+	// +optional
+	SplitCertificateChain *bool `json:"split_certificate_chain,omitempty"`
 	// Street address for issued certificate
 	// +optional
 	StreetAddress *string `json:"street_address,omitempty"`

@@ -17,9 +17,21 @@ type TargetLetsEncryptParameters struct {
 	// Target description
 	// +optional
 	Description *string `json:"description,omitempty"`
+	// Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only
+	// +optional
+	DnsPropagationWait *string `json:"dns_propagation_wait,omitempty"`
+	// Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only
+	// +optional
+	DnsResolvers *string `json:"dns_resolvers,omitempty"`
+	// Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only
+	// +optional
+	DnsSkipPrecheck *bool `json:"dns_skip_precheck,omitempty"`
 	// Name of existing cloud target for DNS credentials. Required when acme-challenge=dns. Supported: AWS, Azure, GCP, Cloudflare targets
 	// +optional
 	DnsTargetCreds *string `json:"dns_target_creds,omitempty"`
+	// Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only
+	// +optional
+	DnsTimeout *string `json:"dns_timeout,omitempty"`
 	// Cloudflare DNS zone identifier. Required when dns-target-creds points to Cloudflare target
 	// +optional
 	DnsZone *string `json:"dns_zone,omitempty"`
@@ -37,6 +49,12 @@ type TargetLetsEncryptParameters struct {
 	Key *string `json:"key,omitempty"`
 	// +optional
 	LetsEncryptUrl *string `json:"lets_encrypt_url,omitempty"`
+	// Lock this secret after each successful value read
+	// +optional
+	LockOnRead *string `json:"lock_on_read,omitempty"`
+	// Lock TTL in minutes
+	// +optional
+	LockTtl *string `json:"lock_ttl,omitempty"`
 	// Set the maximum number of versions, limited by the account settings defaults.
 	// +optional
 	MaxVersions *string `json:"max_versions,omitempty"`
@@ -47,6 +65,9 @@ type TargetLetsEncryptParameters struct {
 	// Azure resource group name. Required when dns-target-creds points to Azure target
 	// +optional
 	ResourceGroup *string `json:"resource_group,omitempty"`
+	// Rotate this secret after it is unlocked
+	// +optional
+	RotateOnUnlock *string `json:"rotate_on_unlock,omitempty"`
 	// +optional
 	Timeout *string `json:"timeout,omitempty"`
 }

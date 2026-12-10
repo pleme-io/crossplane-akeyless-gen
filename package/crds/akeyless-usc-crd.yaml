@@ -38,6 +38,9 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  aws_account_id:
+                    description: The AWS account ID to create the secret in. Required when the connector spans multiple account IDs.
+                    type: string
                   binary_value:
                     description: Use this option if the universal secrets value is a base64 encoded binary
                     type: boolean
@@ -57,8 +60,8 @@ spec:
                     type: string
                   region:
                     description: |-
-                      Optional, create secret in a specific region (GCP only).
-                      If empty, a global secret will be created (provider default).
+                      AWS Organization scope region or GCP regional secret location.
+                      GCP creates a global secret when empty.
                     type: string
                   remote_secret_activation_date:
                     description: 'Activation date for the secret on the remote endpoint, in UTC format: YYYY-MM-DDTHH:MM:SSZ'
@@ -152,6 +155,9 @@ spec:
             properties:
               atProvider:
                 properties:
+                  aws_account_id:
+                    description: The AWS account ID to create the secret in. Required when the connector spans multiple account IDs.
+                    type: string
                   binary_value:
                     description: Use this option if the universal secrets value is a base64 encoded binary
                     type: boolean
@@ -171,8 +177,8 @@ spec:
                     type: string
                   region:
                     description: |-
-                      Optional, create secret in a specific region (GCP only).
-                      If empty, a global secret will be created (provider default).
+                      AWS Organization scope region or GCP regional secret location.
+                      GCP creates a global secret when empty.
                     type: string
                   remote_secret_activation_date:
                     description: 'Activation date for the secret on the remote endpoint, in UTC format: YYYY-MM-DDTHH:MM:SSZ'

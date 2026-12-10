@@ -88,6 +88,11 @@ spec:
                   name:
                     description: Auth Method name (immutable)
                     type: string
+                  owner:
+                    description: |-
+                      Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner
+                      and pass an empty value to clear it
+                    type: string
                   product_type:
                     description: Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
                     items:
@@ -212,6 +217,11 @@ spec:
                     type: integer
                   name:
                     description: Auth Method name
+                    type: string
+                  owner:
+                    description: |-
+                      Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner
+                      and pass an empty value to clear it
                     type: string
                   product_type:
                     description: Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]

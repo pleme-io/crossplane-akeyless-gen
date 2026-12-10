@@ -29,6 +29,12 @@ type RotatedSecretCustomParameters struct {
 	// Description of the object
 	// +optional
 	Description *string `json:"description,omitempty"`
+	// EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+	// +optional
+	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
+	// Turns on AI Quorum checks for this item.
+	// +optional
+	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// Enable password policy
 	// +optional
 	EnablePasswordPolicy *string `json:"enable_password_policy,omitempty"`
@@ -44,6 +50,12 @@ type RotatedSecretCustomParameters struct {
 	// Lock this secret for read/update while an SRA session is active
 	// +optional
 	LockDuringSraSession *string `json:"lock_during_sra_session,omitempty"`
+	// Lock this secret after each successful value read
+	// +optional
+	LockOnRead *string `json:"lock_on_read,omitempty"`
+	// Lock TTL in minutes
+	// +optional
+	LockTtl *string `json:"lock_ttl,omitempty"`
 	// Maximum number of versions
 	// +optional
 	MaxVersions *string `json:"max_versions,omitempty"`
@@ -60,6 +72,9 @@ type RotatedSecretCustomParameters struct {
 	// Rotate after SRA session ends [true/false]
 	// +optional
 	RotateAfterDisconnect *string `json:"rotate_after_disconnect,omitempty"`
+	// Rotate this secret after it is unlocked
+	// +optional
+	RotateOnUnlock *string `json:"rotate_on_unlock,omitempty"`
 	// How many days before the rotation of the item would you like to be notified
 	// +optional
 	RotationEventIn *string `json:"rotation_event_in,omitempty"`
@@ -69,9 +84,9 @@ type RotatedSecretCustomParameters struct {
 	// Days between every automatic key rotation (1-365)
 	// +optional
 	RotationInterval *string `json:"rotation_interval,omitempty"`
-	// If set, dry-run will be skipped
+	// If set, dry-run will be skipped [true/false]
 	// +optional
-	SkipDryRun *string `json:"skip_dry_run,omitempty"`
+	SkipDryRun *bool `json:"skip_dry_run,omitempty"`
 	// Tags for the rotated secret
 	// +optional
 	Tags *string `json:"tags,omitempty"`

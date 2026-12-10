@@ -58,11 +58,20 @@ spec:
                       The name of a key used to encrypt the target secret value (if empty, the
                       account default protectionKey key will be used)
                     type: string
+                  lock_on_read:
+                    description: Lock this secret after each successful value read
+                    type: string
+                  lock_ttl:
+                    description: Lock TTL in minutes
+                    type: string
                   max_versions:
                     description: Set the maximum number of versions, limited by the account settings defaults.
                     type: string
                   name:
                     description: Target name (immutable)
+                    type: string
+                  rotate_on_unlock:
+                    description: Rotate this secret after it is unlocked
                     type: string
                 required:
                 - artifactory_admin_name
@@ -152,11 +161,20 @@ spec:
                       The name of a key used to encrypt the target secret value (if empty, the
                       account default protectionKey key will be used)
                     type: string
+                  lock_on_read:
+                    description: Lock this secret after each successful value read
+                    type: string
+                  lock_ttl:
+                    description: Lock TTL in minutes
+                    type: string
                   max_versions:
                     description: Set the maximum number of versions, limited by the account settings defaults.
                     type: string
                   name:
                     description: Target name
+                    type: string
+                  rotate_on_unlock:
+                    description: Rotate this secret after it is unlocked
                     type: string
                 type: object
               conditions:

@@ -58,7 +58,9 @@ spec:
                       type: string
                     type: array
                   child_ttl_limit:
-                    description: Maximum child token ttl allowed in uid-create-child-token
+                    description: |-
+                      Maximum child token ttl allowed in uid-create-child-token.
+                      A struct tag cannot hold a constant, so dft must stay equal to types.UniversalIdentityDefaultTTLChildLimit
                     format: int64
                     type: integer
                   delete_protection:
@@ -92,6 +94,11 @@ spec:
                     type: integer
                   name:
                     description: Auth Method name (immutable)
+                    type: string
+                  owner:
+                    description: |-
+                      Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner
+                      and pass an empty value to clear it
                     type: string
                   product_type:
                     description: Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
@@ -196,7 +203,9 @@ spec:
                       type: string
                     type: array
                   child_ttl_limit:
-                    description: Maximum child token ttl allowed in uid-create-child-token
+                    description: |-
+                      Maximum child token ttl allowed in uid-create-child-token.
+                      A struct tag cannot hold a constant, so dft must stay equal to types.UniversalIdentityDefaultTTLChildLimit
                     format: int64
                     type: integer
                   delete_protection:
@@ -230,6 +239,11 @@ spec:
                     type: integer
                   name:
                     description: Auth Method name
+                    type: string
+                  owner:
+                    description: |-
+                      Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner
+                      and pass an empty value to clear it
                     type: string
                   product_type:
                     description: Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]

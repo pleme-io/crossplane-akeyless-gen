@@ -64,6 +64,14 @@ spec:
                   enable_admin_rotation:
                     description: Automatic admin credentials rotation
                     type: boolean
+                  enable_agentic_runtime_authority:
+                    description: |-
+                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
+                      shipped first and stays as an undocumented alias.
+                    type: boolean
+                  enable_ai_quorum:
+                    description: Turns on AI Quorum checks for this item.
+                    type: boolean
                   input_rule:
                     description: |-
                       Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
@@ -98,8 +106,8 @@ spec:
                     description: Signer key name
                     type: string
                   skip_dry_run:
-                    description: If set, dry-run will be skipped
-                    type: string
+                    description: If set, dry-run will be skipped [true/false]
+                    type: boolean
                   store_private_key:
                     description: Store private key
                     type: boolean
@@ -226,6 +234,14 @@ spec:
                   enable_admin_rotation:
                     description: Automatic admin credentials rotation
                     type: boolean
+                  enable_agentic_runtime_authority:
+                    description: |-
+                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
+                      shipped first and stays as an undocumented alias.
+                    type: boolean
+                  enable_ai_quorum:
+                    description: Turns on AI Quorum checks for this item.
+                    type: boolean
                   input_rule:
                     description: |-
                       Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
@@ -260,8 +276,8 @@ spec:
                     description: Signer key name
                     type: string
                   skip_dry_run:
-                    description: If set, dry-run will be skipped
-                    type: string
+                    description: If set, dry-run will be skipped [true/false]
+                    type: boolean
                   store_private_key:
                     description: Store private key
                     type: boolean

@@ -18,6 +18,12 @@ type DynamicSecretGkeParameters struct {
 	// Description of the object
 	// +optional
 	Description *string `json:"description,omitempty"`
+	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// +optional
+	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
+	// Turns on AI Quorum checks for this item.
+	// +optional
+	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// GCP service account key JSON (base64)
 	// +optional
 	GkeAccountKey *string `json:"gke_account_key,omitempty"`
@@ -49,18 +55,21 @@ type DynamicSecretGkeParameters struct {
 	// Dynamic producer encryption key
 	// +optional
 	ProducerEncryptionKeyName *string `json:"producer_encryption_key_name,omitempty"`
-	// Enable Port forwarding while using CLI access
+	// Deprecated: old misspelled param, kept for backwards-compatibility. Hidden from help; use secure-access-allow-port-forwarding instead.
 	// +optional
 	SecureAccessAllowPortForwading *bool `json:"secure_access_allow_port_forwading,omitempty"`
+	// Enable Port forwarding while using CLI access
+	// +optional
+	SecureAccessAllowPortForwarding *bool `json:"secure_access_allow_port_forwarding,omitempty"`
 	// The K8s cluster endpoint URL
 	// +optional
 	SecureAccessClusterEndpoint *string `json:"secure_access_cluster_endpoint,omitempty"`
 	// The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds
 	// +optional
 	SecureAccessDelay *int64 `json:"secure_access_delay,omitempty"`
-	// If set, dry-run will be skipped
+	// If set, dry-run will be skipped [true/false]
 	// +optional
-	SkipDryRun *string `json:"skip_dry_run,omitempty"`
+	SkipDryRun *bool `json:"skip_dry_run,omitempty"`
 	// Tags for the producer
 	// +optional
 	Tags *string `json:"tags,omitempty"`

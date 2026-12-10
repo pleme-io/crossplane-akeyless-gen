@@ -30,6 +30,12 @@ type TargetLdapParameters struct {
 	// LDAP server URL (e.g., ldap://host:389)
 	// +kubebuilder:validation:Required
 	LdapUrl string `json:"ldap_url"`
+	// Lock this secret after each successful value read
+	// +optional
+	LockOnRead *string `json:"lock_on_read,omitempty"`
+	// Lock TTL in minutes
+	// +optional
+	LockTtl *string `json:"lock_ttl,omitempty"`
 	// Set the maximum number of versions, limited by the account settings defaults.
 	// +optional
 	MaxVersions *string `json:"max_versions,omitempty"`
@@ -37,6 +43,9 @@ type TargetLdapParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
+	// Rotate this secret after it is unlocked
+	// +optional
+	RotateOnUnlock *string `json:"rotate_on_unlock,omitempty"`
 	// Set Ldap server type, Options:[OpenLDAP, ActiveDirectory]. Default is OpenLDAP
 	// +optional
 	ServerType *string `json:"server_type,omitempty"`

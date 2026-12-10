@@ -46,6 +46,9 @@ type AuthMethodOciParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
+	// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
+	// +optional
+	Owner *string `json:"owner,omitempty"`
 	// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
 	// +optional
 	ProductType *string `json:"product_type,omitempty"`

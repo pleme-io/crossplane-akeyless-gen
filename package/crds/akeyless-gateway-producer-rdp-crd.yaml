@@ -49,12 +49,23 @@ spec:
                       Enable or disable Agentic Runtime Authority rule enforcement for this item.
                       Mirrors commands.AgenticRulesParams.AraEnabled.
                     type: boolean
+                  block_parent_target_access:
+                    description: Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
+                    type: string
                   custom_username_template:
                     description: Customize how temporary usernames are generated using go template
                     type: string
                   delete_protection:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
+                  enable_agentic_runtime_authority:
+                    description: |-
+                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
+                      shipped first and stays as an undocumented alias.
+                    type: boolean
+                  enable_ai_quorum:
+                    description: Turns on AI Quorum checks for this item.
+                    type: boolean
                   fixed_user_claim_keyname:
                     description: For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
                     type: string
@@ -114,8 +125,8 @@ spec:
                     description: RD Gateway server
                     type: string
                   skip_dry_run:
-                    description: If set, dry-run will be skipped
-                    type: string
+                    description: If set, dry-run will be skipped [true/false]
+                    type: boolean
                   tags:
                     description: Add tags attached to this object
                     items:
@@ -223,12 +234,23 @@ spec:
                       Enable or disable Agentic Runtime Authority rule enforcement for this item.
                       Mirrors commands.AgenticRulesParams.AraEnabled.
                     type: boolean
+                  block_parent_target_access:
+                    description: Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
+                    type: string
                   custom_username_template:
                     description: Customize how temporary usernames are generated using go template
                     type: string
                   delete_protection:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
+                  enable_agentic_runtime_authority:
+                    description: |-
+                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
+                      shipped first and stays as an undocumented alias.
+                    type: boolean
+                  enable_ai_quorum:
+                    description: Turns on AI Quorum checks for this item.
+                    type: boolean
                   fixed_user_claim_keyname:
                     description: For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
                     type: string
@@ -288,8 +310,8 @@ spec:
                     description: RD Gateway server
                     type: string
                   skip_dry_run:
-                    description: If set, dry-run will be skipped
-                    type: string
+                    description: If set, dry-run will be skipped [true/false]
+                    type: boolean
                   tags:
                     description: Add tags attached to this object
                     items:

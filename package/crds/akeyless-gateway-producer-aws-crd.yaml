@@ -40,10 +40,6 @@ spec:
                 properties:
                   access_mode:
                     type: string
-                  admin_rotation_interval_days:
-                    description: Admin credentials rotation interval (days)
-                    format: int64
-                    type: integer
                   ara_enabled:
                     description: |-
                       Enable or disable Agentic Runtime Authority rule enforcement for this item.
@@ -79,8 +75,13 @@ spec:
                   delete_protection:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
-                  enable_admin_rotation:
-                    description: Automatic admin credentials rotation
+                  enable_agentic_runtime_authority:
+                    description: |-
+                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
+                      shipped first and stays as an undocumented alias.
+                    type: boolean
+                  enable_ai_quorum:
+                    description: Turns on AI Quorum checks for this item.
                     type: boolean
                   input_rule:
                     description: |-
@@ -120,8 +121,8 @@ spec:
                     description: String of Key value session tags comma separated, relevant only for Assumed Role
                     type: string
                   skip_dry_run:
-                    description: If set, dry-run will be skipped
-                    type: string
+                    description: If set, dry-run will be skipped [true/false]
+                    type: boolean
                   tags:
                     description: Add tags attached to this object
                     items:
@@ -214,10 +215,6 @@ spec:
                 properties:
                   access_mode:
                     type: string
-                  admin_rotation_interval_days:
-                    description: Admin credentials rotation interval (days)
-                    format: int64
-                    type: integer
                   ara_enabled:
                     description: |-
                       Enable or disable Agentic Runtime Authority rule enforcement for this item.
@@ -253,8 +250,13 @@ spec:
                   delete_protection:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
-                  enable_admin_rotation:
-                    description: Automatic admin credentials rotation
+                  enable_agentic_runtime_authority:
+                    description: |-
+                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
+                      shipped first and stays as an undocumented alias.
+                    type: boolean
+                  enable_ai_quorum:
+                    description: Turns on AI Quorum checks for this item.
                     type: boolean
                   input_rule:
                     description: |-
@@ -294,8 +296,8 @@ spec:
                     description: String of Key value session tags comma separated, relevant only for Assumed Role
                     type: string
                   skip_dry_run:
-                    description: If set, dry-run will be skipped
-                    type: string
+                    description: If set, dry-run will be skipped [true/false]
+                    type: boolean
                   tags:
                     description: Add tags attached to this object
                     items:

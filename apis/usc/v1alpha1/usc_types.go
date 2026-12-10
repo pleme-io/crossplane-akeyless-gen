@@ -9,6 +9,9 @@ import (
 
 // UscParameters defines the desired state of the resource.
 type UscParameters struct {
+	// The AWS account ID to create the secret in. Required when the connector spans multiple account IDs.
+	// +optional
+	AwsAccountId *string `json:"aws_account_id,omitempty"`
 	// Use this option if the universal secrets value is a base64 encoded binary
 	// +optional
 	BinaryValue *bool `json:"binary_value,omitempty"`
@@ -26,7 +29,7 @@ type UscParameters struct {
 	// Optional, the passphrase that protects the private key within the pfx certificate (Relevant only for Azure KV certificates)
 	// +optional
 	PfxPassword *string `json:"pfx_password,omitempty"`
-	// Optional, create secret in a specific region (GCP only). If empty, a global secret will be created (provider default).
+	// AWS Organization scope region or GCP regional secret location. GCP creates a global secret when empty.
 	// +optional
 	Region *string `json:"region,omitempty"`
 	// Activation date for the secret on the remote endpoint, in UTC format: YYYY-MM-DDTHH:MM:SSZ

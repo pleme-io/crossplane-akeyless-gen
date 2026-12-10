@@ -36,6 +36,12 @@ type TargetZerosslParameters struct {
 	// The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
 	// +optional
 	Key *string `json:"key,omitempty"`
+	// Lock this secret after each successful value read
+	// +optional
+	LockOnRead *string `json:"lock_on_read,omitempty"`
+	// Lock TTL in minutes
+	// +optional
+	LockTtl *string `json:"lock_ttl,omitempty"`
 	// Set the maximum number of versions, limited by the account settings defaults.
 	// +optional
 	MaxVersions *string `json:"max_versions,omitempty"`
@@ -43,6 +49,9 @@ type TargetZerosslParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
+	// Rotate this secret after it is unlocked
+	// +optional
+	RotateOnUnlock *string `json:"rotate_on_unlock,omitempty"`
 	// Timeout waiting for certificate validation in Duration format (1h - 1 Hour, 20m - 20 Minutes, 33m3s - 33 Minutes and 3 Seconds), maximum 1h.
 	// +optional
 	Timeout *string `json:"timeout,omitempty"`

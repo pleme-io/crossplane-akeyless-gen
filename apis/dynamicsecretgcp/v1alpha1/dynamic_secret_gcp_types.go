@@ -23,6 +23,12 @@ type DynamicSecretGcpParameters struct {
 	// Description of the object
 	// +optional
 	Description *string `json:"description,omitempty"`
+	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// +optional
+	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
+	// Turns on AI Quorum checks for this item.
+	// +optional
+	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)
 	// +optional
 	FixedUserClaimKeyname *string `json:"fixed_user_claim_keyname,omitempty"`
@@ -72,9 +78,9 @@ type DynamicSecretGcpParameters struct {
 	// Service account type: fixed or dynamic
 	// +optional
 	ServiceAccountType *string `json:"service_account_type,omitempty"`
-	// If set, dry-run will be skipped
+	// If set, dry-run will be skipped [true/false]
 	// +optional
-	SkipDryRun *string `json:"skip_dry_run,omitempty"`
+	SkipDryRun *bool `json:"skip_dry_run,omitempty"`
 	// Tags for the producer
 	// +optional
 	Tags *string `json:"tags,omitempty"`

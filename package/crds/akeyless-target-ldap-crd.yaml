@@ -59,11 +59,20 @@ spec:
                   ldap_url:
                     description: LDAP server URL (e.g., ldap://host:389)
                     type: string
+                  lock_on_read:
+                    description: Lock this secret after each successful value read
+                    type: string
+                  lock_ttl:
+                    description: Lock TTL in minutes
+                    type: string
                   max_versions:
                     description: Set the maximum number of versions, limited by the account settings defaults.
                     type: string
                   name:
                     description: Target name (immutable)
+                    type: string
+                  rotate_on_unlock:
+                    description: Rotate this secret after it is unlocked
                     type: string
                   server_type:
                     description: Set Ldap server type, Options:[OpenLDAP, ActiveDirectory]. Default is OpenLDAP
@@ -160,11 +169,20 @@ spec:
                   ldap_url:
                     description: LDAP server URL (e.g., ldap://host:389)
                     type: string
+                  lock_on_read:
+                    description: Lock this secret after each successful value read
+                    type: string
+                  lock_ttl:
+                    description: Lock TTL in minutes
+                    type: string
                   max_versions:
                     description: Set the maximum number of versions, limited by the account settings defaults.
                     type: string
                   name:
                     description: Target name
+                    type: string
+                  rotate_on_unlock:
+                    description: Rotate this secret after it is unlocked
                     type: string
                   server_type:
                     description: Set Ldap server type, Options:[OpenLDAP, ActiveDirectory]. Default is OpenLDAP

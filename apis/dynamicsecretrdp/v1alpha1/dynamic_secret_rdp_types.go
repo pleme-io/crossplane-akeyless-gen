@@ -17,6 +17,9 @@ type DynamicSecretRdpParameters struct {
 	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
 	// +optional
 	AraEnabled *bool `json:"ara_enabled,omitempty"`
+	// Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
+	// +optional
+	BlockParentTargetAccess *string `json:"block_parent_target_access,omitempty"`
 	// Customize how temporary usernames are generated using go template
 	// +optional
 	CustomUsernameTemplate *string `json:"custom_username_template,omitempty"`
@@ -26,6 +29,12 @@ type DynamicSecretRdpParameters struct {
 	// Description of the object
 	// +optional
 	Description *string `json:"description,omitempty"`
+	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// +optional
+	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
+	// Turns on AI Quorum checks for this item.
+	// +optional
+	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
 	// +optional
 	FixedUserClaimKeyname *string `json:"fixed_user_claim_keyname,omitempty"`
@@ -75,9 +84,9 @@ type DynamicSecretRdpParameters struct {
 	// RD Gateway server
 	// +optional
 	SecureAccessRdGatewayServer *string `json:"secure_access_rd_gateway_server,omitempty"`
-	// If set, dry-run will be skipped
+	// If set, dry-run will be skipped [true/false]
 	// +optional
-	SkipDryRun *string `json:"skip_dry_run,omitempty"`
+	SkipDryRun *bool `json:"skip_dry_run,omitempty"`
 	// Tags for the producer
 	// +optional
 	Tags *string `json:"tags,omitempty"`

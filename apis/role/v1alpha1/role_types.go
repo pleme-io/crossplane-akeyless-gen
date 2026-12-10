@@ -12,6 +12,9 @@ type RoleParameters struct {
 	// Allow this role to view analytics
 	// +optional
 	AnalyticsAccess *string `json:"analytics_access,omitempty"`
+	// Allow this role to approve Access Requests for items. Currently only 'none', 'scoped' and 'all' values are supported. The tier controls how broadly the approver may list Auth Methods; neither tier lets them grant permissions they do not already hold on the requested item or target.
+	// +optional
+	ApproveAccessRequest *string `json:"approve_access_request,omitempty"`
 	// Allow this role to view Agentic Runtime Authority Dashboard. Currently only 'none', 'scoped', 'all' values are supported.
 	// +optional
 	AraReportsAccess *string `json:"ara_reports_access,omitempty"`
@@ -52,6 +55,9 @@ type RoleParameters struct {
 	// Allow this role to view SRA reports
 	// +optional
 	SraReportsAccess *string `json:"sra_reports_access,omitempty"`
+	// Allow this role to force-unlock locked secrets. Currently only 'none', 'scoped' and 'all' values are supported.
+	// +optional
+	UnlockSecrets *string `json:"unlock_secrets,omitempty"`
 	// Allow this role to view Usage Report. Currently only 'none' and 'all' values are supported.
 	// +optional
 	UsageReportsAccess *string `json:"usage_reports_access,omitempty"`

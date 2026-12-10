@@ -23,6 +23,12 @@ type StaticSecretParameters struct {
 	// Description of the object
 	// +optional
 	Description *string `json:"description,omitempty"`
+	// EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+	// +optional
+	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
+	// Turns on AI Quorum checks for this item.
+	// +optional
+	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// Secret format [text/json/key-value] (relevant only for type 'generic')
 	// +optional
 	Format *string `json:"format,omitempty"`
@@ -35,6 +41,12 @@ type StaticSecretParameters struct {
 	// Lock this secret for read/update while an SRA session is active
 	// +optional
 	LockDuringSraSession *string `json:"lock_during_sra_session,omitempty"`
+	// Lock this secret after each successful value read
+	// +optional
+	LockOnRead *string `json:"lock_on_read,omitempty"`
+	// Lock TTL in minutes
+	// +optional
+	LockTtl *string `json:"lock_ttl,omitempty"`
 	// Set the maximum number of versions, limited by the account settings defaults.
 	// +optional
 	MaxVersions *string `json:"max_versions,omitempty"`

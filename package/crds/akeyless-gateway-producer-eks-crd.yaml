@@ -67,6 +67,14 @@ spec:
                   eks_secret_access_key:
                     description: Secret Access Key
                     type: string
+                  enable_agentic_runtime_authority:
+                    description: |-
+                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
+                      shipped first and stays as an undocumented alias.
+                    type: boolean
+                  enable_ai_quorum:
+                    description: Turns on AI Quorum checks for this item.
+                    type: boolean
                   input_rule:
                     description: |-
                       Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
@@ -92,6 +100,11 @@ spec:
                     description: Dynamic producer encryption key
                     type: string
                   secure_access_allow_port_forwading:
+                    description: |-
+                      Deprecated: old misspelled param, kept for backwards-compatibility.
+                      Hidden from help; use secure-access-allow-port-forwarding instead.
+                    type: boolean
+                  secure_access_allow_port_forwarding:
                     description: Enable Port forwarding while using CLI access
                     type: boolean
                   secure_access_cluster_endpoint:
@@ -102,8 +115,8 @@ spec:
                     format: int64
                     type: integer
                   skip_dry_run:
-                    description: If set, dry-run will be skipped
-                    type: string
+                    description: If set, dry-run will be skipped [true/false]
+                    type: boolean
                   tags:
                     description: Add tags attached to this object
                     items:
@@ -209,6 +222,14 @@ spec:
                   eks_secret_access_key:
                     description: Secret Access Key
                     type: string
+                  enable_agentic_runtime_authority:
+                    description: |-
+                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
+                      shipped first and stays as an undocumented alias.
+                    type: boolean
+                  enable_ai_quorum:
+                    description: Turns on AI Quorum checks for this item.
+                    type: boolean
                   input_rule:
                     description: |-
                       Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
@@ -234,6 +255,11 @@ spec:
                     description: Dynamic producer encryption key
                     type: string
                   secure_access_allow_port_forwading:
+                    description: |-
+                      Deprecated: old misspelled param, kept for backwards-compatibility.
+                      Hidden from help; use secure-access-allow-port-forwarding instead.
+                    type: boolean
+                  secure_access_allow_port_forwarding:
                     description: Enable Port forwarding while using CLI access
                     type: boolean
                   secure_access_cluster_endpoint:
@@ -244,8 +270,8 @@ spec:
                     format: int64
                     type: integer
                   skip_dry_run:
-                    description: If set, dry-run will be skipped
-                    type: string
+                    description: If set, dry-run will be skipped [true/false]
+                    type: boolean
                   tags:
                     description: Add tags attached to this object
                     items:

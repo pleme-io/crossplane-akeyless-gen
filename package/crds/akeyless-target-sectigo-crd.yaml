@@ -57,6 +57,12 @@ spec:
                   key:
                     description: The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
                     type: string
+                  lock_on_read:
+                    description: Lock this secret after each successful value read
+                    type: string
+                  lock_ttl:
+                    description: Lock TTL in minutes
+                    type: string
                   max_versions:
                     description: Set the maximum number of versions, limited by the account settings defaults.
                     type: string
@@ -67,6 +73,9 @@ spec:
                     description: Organization ID in Sectigo account
                     format: int64
                     type: integer
+                  rotate_on_unlock:
+                    description: Rotate this secret after it is unlocked
+                    type: string
                   timeout:
                     description: Timeout waiting for certificate validation in Duration format (1h - 1 Hour, 20m - 20 Minutes, 33m3s - 33 Minutes and 3 Seconds), maximum 1h.
                     type: string
@@ -158,6 +167,12 @@ spec:
                   key:
                     description: The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
                     type: string
+                  lock_on_read:
+                    description: Lock this secret after each successful value read
+                    type: string
+                  lock_ttl:
+                    description: Lock TTL in minutes
+                    type: string
                   max_versions:
                     description: Set the maximum number of versions, limited by the account settings defaults.
                     type: string
@@ -168,6 +183,9 @@ spec:
                     description: Organization ID in Sectigo account
                     format: int64
                     type: integer
+                  rotate_on_unlock:
+                    description: Rotate this secret after it is unlocked
+                    type: string
                   timeout:
                     description: Timeout waiting for certificate validation in Duration format (1h - 1 Hour, 20m - 20 Minutes, 33m3s - 33 Minutes and 3 Seconds), maximum 1h.
                     type: string

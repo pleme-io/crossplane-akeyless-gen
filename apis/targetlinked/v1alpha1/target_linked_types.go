@@ -18,6 +18,15 @@ type TargetLinkedParameters struct {
 	// Hosts for the linked target
 	// +optional
 	Hosts *string `json:"hosts,omitempty"`
+	// Lock this secret after each successful value read
+	// +optional
+	LockOnRead *string `json:"lock_on_read,omitempty"`
+	// Lock TTL in minutes
+	// +optional
+	LockTtl *string `json:"lock_ttl,omitempty"`
+	// Set the maximum number of versions, limited by the account settings defaults.
+	// +optional
+	MaxVersions *string `json:"max_versions,omitempty"`
 	// Target name
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
@@ -25,6 +34,9 @@ type TargetLinkedParameters struct {
 	// Parent target name to link to
 	// +optional
 	ParentTargetName *string `json:"parent_target_name,omitempty"`
+	// Rotate this secret after it is unlocked
+	// +optional
+	RotateOnUnlock *string `json:"rotate_on_unlock,omitempty"`
 	// Specifies the hosts type, relevant only when working without parent target
 	// +optional
 	Type *string `json:"type,omitempty"`

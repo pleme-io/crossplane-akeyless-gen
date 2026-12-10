@@ -39,6 +39,12 @@ type TargetK8sParameters struct {
 	// The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
 	// +optional
 	Key *string `json:"key,omitempty"`
+	// Lock this secret after each successful value read
+	// +optional
+	LockOnRead *string `json:"lock_on_read,omitempty"`
+	// Lock TTL in minutes
+	// +optional
+	LockTtl *string `json:"lock_ttl,omitempty"`
 	// Set the maximum number of versions, limited by the account settings defaults.
 	// +optional
 	MaxVersions *string `json:"max_versions,omitempty"`
@@ -46,6 +52,9 @@ type TargetK8sParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
+	// Rotate this secret after it is unlocked
+	// +optional
+	RotateOnUnlock *string `json:"rotate_on_unlock,omitempty"`
 	// Use gateway service account for authentication
 	// +optional
 	UseGwServiceAccount *bool `json:"use_gw_service_account,omitempty"`

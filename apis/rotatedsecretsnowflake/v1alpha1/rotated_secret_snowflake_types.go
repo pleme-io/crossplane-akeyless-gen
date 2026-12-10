@@ -24,12 +24,24 @@ type RotatedSecretSnowflakeParameters struct {
 	// Description of the object
 	// +optional
 	Description *string `json:"description,omitempty"`
+	// EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+	// +optional
+	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
+	// Turns on AI Quorum checks for this item.
+	// +optional
+	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	// +optional
 	InputRule *string `json:"input_rule,omitempty"`
 	// Encryption key name for the secret value
 	// +optional
 	Key *string `json:"key,omitempty"`
+	// Lock this secret after each successful value read
+	// +optional
+	LockOnRead *string `json:"lock_on_read,omitempty"`
+	// Lock TTL in minutes
+	// +optional
+	LockTtl *string `json:"lock_ttl,omitempty"`
 	// Maximum number of versions
 	// +optional
 	MaxVersions *string `json:"max_versions,omitempty"`
@@ -49,6 +61,9 @@ type RotatedSecretSnowflakeParameters struct {
 	// The path to the file containing the private key (relevant only for rotator-type=key)
 	// +optional
 	PrivateKeyFileName *string `json:"private_key_file_name,omitempty"`
+	// Rotate this secret after it is unlocked
+	// +optional
+	RotateOnUnlock *string `json:"rotate_on_unlock,omitempty"`
 	// Rotated-username password (relevant only for rotator-type=password)
 	// +optional
 	RotatedPassword *string `json:"rotated_password,omitempty"`
@@ -70,9 +85,9 @@ type RotatedSecretSnowflakeParameters struct {
 	// The rotator type: target or password
 	// +kubebuilder:validation:Required
 	RotatorType string `json:"rotator_type"`
-	// If set, dry-run will be skipped
+	// If set, dry-run will be skipped [true/false]
 	// +optional
-	SkipDryRun *string `json:"skip_dry_run,omitempty"`
+	SkipDryRun *bool `json:"skip_dry_run,omitempty"`
 	// Tags for the rotated secret
 	// +optional
 	Tags *string `json:"tags,omitempty"`

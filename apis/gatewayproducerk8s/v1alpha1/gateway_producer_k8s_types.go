@@ -18,6 +18,12 @@ type GatewayProducerK8sParameters struct {
 	// Protection from accidental deletion of this object [true/false]
 	// +optional
 	DeleteProtection *string `json:"delete_protection,omitempty"`
+	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// +optional
+	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
+	// Turns on AI Quorum checks for this item.
+	// +optional
+	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
 	// +optional
 	InputRule *string `json:"input_rule,omitempty"`
@@ -70,9 +76,12 @@ type GatewayProducerK8sParameters struct {
 	// Dynamic producer encryption key
 	// +optional
 	ProducerEncryptionKeyName *string `json:"producer_encryption_key_name,omitempty"`
-	// Enable Port forwarding while using CLI access
+	// Deprecated: old misspelled param, kept for backwards-compatibility. Hidden from help; use secure-access-allow-port-forwarding instead.
 	// +optional
 	SecureAccessAllowPortForwading *bool `json:"secure_access_allow_port_forwading,omitempty"`
+	// Enable Port forwarding while using CLI access
+	// +optional
+	SecureAccessAllowPortForwarding *bool `json:"secure_access_allow_port_forwarding,omitempty"`
 	// The K8s cluster endpoint URL
 	// +optional
 	SecureAccessClusterEndpoint *string `json:"secure_access_cluster_endpoint,omitempty"`
@@ -82,9 +91,9 @@ type GatewayProducerK8sParameters struct {
 	// The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds
 	// +optional
 	SecureAccessDelay *int64 `json:"secure_access_delay,omitempty"`
-	// If set, dry-run will be skipped
+	// If set, dry-run will be skipped [true/false]
 	// +optional
-	SkipDryRun *string `json:"skip_dry_run,omitempty"`
+	SkipDryRun *bool `json:"skip_dry_run,omitempty"`
 	// Add tags attached to this object
 	// +optional
 	Tags *string `json:"tags,omitempty"`

@@ -12,9 +12,6 @@ type DynamicSecretAwsParameters struct {
 	// AWS access mode: iam_user or assume_role
 	// +optional
 	AccessMode *string `json:"access_mode,omitempty"`
-	// Admin credentials rotation interval in days
-	// +optional
-	AdminRotationIntervalDays *int64 `json:"admin_rotation_interval_days,omitempty"`
 	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
 	// +optional
 	AraEnabled *bool `json:"ara_enabled,omitempty"`
@@ -51,9 +48,12 @@ type DynamicSecretAwsParameters struct {
 	// Description of the object
 	// +optional
 	Description *string `json:"description,omitempty"`
-	// Automatic admin credentials rotation
+	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
 	// +optional
-	EnableAdminRotation *bool `json:"enable_admin_rotation,omitempty"`
+	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
+	// Turns on AI Quorum checks for this item.
+	// +optional
+	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
 	// +optional
 	InputRule *string `json:"input_rule,omitempty"`
@@ -82,9 +82,9 @@ type DynamicSecretAwsParameters struct {
 	// String of Key value session tags comma separated, relevant only for Assumed Role
 	// +optional
 	SessionTags *string `json:"session_tags,omitempty"`
-	// If set, dry-run will be skipped
+	// If set, dry-run will be skipped [true/false]
 	// +optional
-	SkipDryRun *string `json:"skip_dry_run,omitempty"`
+	SkipDryRun *bool `json:"skip_dry_run,omitempty"`
 	// Tags for the producer
 	// +optional
 	Tags *string `json:"tags,omitempty"`

@@ -85,6 +85,9 @@ spec:
                   force_sub_claims:
                     description: Force sub-claims enforcement
                     type: boolean
+                  gateway_url:
+                    description: Akeyless Gateway URL (Configuration Management port). Relevant only when working with Gateway mode
+                    type: string
                   gw_bound_ips:
                     description: Gateway CIDR whitelist
                     items:
@@ -100,6 +103,11 @@ spec:
                   name:
                     description: Auth Method name (immutable)
                     type: string
+                  owner:
+                    description: |-
+                      Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner
+                      and pass an empty value to clear it
+                    type: string
                   product_type:
                     description: Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
                     items:
@@ -112,6 +120,18 @@ spec:
                     type: array
                   required_scopes_prefix:
                     description: Prefix for required scopes
+                    type: string
+                  scim_bearer_access_id:
+                    description: Access ID of the API Key auth method the IdP uses as the SCIM bearer
+                    type: string
+                  scim_enabled:
+                    description: Enable SCIM provisioning for this auth method [true/false]
+                    type: string
+                  scim_endpoint:
+                    description: Where the IdP reaches the SCIM endpoint [public/private]. public is served by Akeyless, private by your own Akeyless Gateway
+                    type: string
+                  scim_gateway_url:
+                    description: URL of the Akeyless Gateway that serves the SCIM endpoint to the IdP, for example https://gateway.example.com:8000. Required for the private endpoint
                     type: string
                   subclaims_delimiters:
                     description: Delimiters for subclaim splitting
@@ -234,6 +254,9 @@ spec:
                   force_sub_claims:
                     description: Force sub-claims enforcement
                     type: boolean
+                  gateway_url:
+                    description: Akeyless Gateway URL (Configuration Management port). Relevant only when working with Gateway mode
+                    type: string
                   gw_bound_ips:
                     description: Gateway CIDR whitelist
                     items:
@@ -249,6 +272,11 @@ spec:
                   name:
                     description: Auth Method name
                     type: string
+                  owner:
+                    description: |-
+                      Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner
+                      and pass an empty value to clear it
+                    type: string
                   product_type:
                     description: Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
                     items:
@@ -261,6 +289,18 @@ spec:
                     type: array
                   required_scopes_prefix:
                     description: Prefix for required scopes
+                    type: string
+                  scim_bearer_access_id:
+                    description: Access ID of the API Key auth method the IdP uses as the SCIM bearer
+                    type: string
+                  scim_enabled:
+                    description: Enable SCIM provisioning for this auth method [true/false]
+                    type: string
+                  scim_endpoint:
+                    description: Where the IdP reaches the SCIM endpoint [public/private]. public is served by Akeyless, private by your own Akeyless Gateway
+                    type: string
+                  scim_gateway_url:
+                    description: URL of the Akeyless Gateway that serves the SCIM endpoint to the IdP, for example https://gateway.example.com:8000. Required for the private endpoint
                     type: string
                   subclaims_delimiters:
                     description: Delimiters for subclaim splitting

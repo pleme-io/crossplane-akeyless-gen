@@ -46,8 +46,22 @@ spec:
                   description:
                     description: Target description
                     type: string
+                  dns_propagation_wait:
+                    description: Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only
+                    type: string
+                  dns_resolvers:
+                    description: Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only
+                    items:
+                      type: string
+                    type: array
+                  dns_skip_precheck:
+                    description: Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only
+                    type: boolean
                   dns_target_creds:
                     description: 'Name of existing cloud target for DNS credentials. Required when acme-challenge=dns. Supported: AWS, Azure, GCP, Cloudflare targets'
+                    type: string
+                  dns_timeout:
+                    description: Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only
                     type: string
                   dns_zone:
                     description: |-
@@ -70,6 +84,12 @@ spec:
                     type: string
                   lets_encrypt_url:
                     type: string
+                  lock_on_read:
+                    description: Lock this secret after each successful value read
+                    type: string
+                  lock_ttl:
+                    description: Lock TTL in minutes
+                    type: string
                   max_versions:
                     description: Set the maximum number of versions, limited by the account settings defaults.
                     type: string
@@ -78,6 +98,9 @@ spec:
                     type: string
                   resource_group:
                     description: Azure resource group name. Required when dns-target-creds points to Azure target
+                    type: string
+                  rotate_on_unlock:
+                    description: Rotate this secret after it is unlocked
                     type: string
                   timeout:
                     type: string
@@ -155,8 +178,22 @@ spec:
                   description:
                     description: Target description
                     type: string
+                  dns_propagation_wait:
+                    description: Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only
+                    type: string
+                  dns_resolvers:
+                    description: Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only
+                    items:
+                      type: string
+                    type: array
+                  dns_skip_precheck:
+                    description: Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only
+                    type: boolean
                   dns_target_creds:
                     description: 'Name of existing cloud target for DNS credentials. Required when acme-challenge=dns. Supported: AWS, Azure, GCP, Cloudflare targets'
+                    type: string
+                  dns_timeout:
+                    description: Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only
                     type: string
                   dns_zone:
                     description: |-
@@ -179,6 +216,12 @@ spec:
                     type: string
                   lets_encrypt_url:
                     type: string
+                  lock_on_read:
+                    description: Lock this secret after each successful value read
+                    type: string
+                  lock_ttl:
+                    description: Lock TTL in minutes
+                    type: string
                   max_versions:
                     description: Set the maximum number of versions, limited by the account settings defaults.
                     type: string
@@ -187,6 +230,9 @@ spec:
                     type: string
                   resource_group:
                     description: Azure resource group name. Required when dns-target-creds points to Azure target
+                    type: string
+                  rotate_on_unlock:
+                    description: Rotate this secret after it is unlocked
                     type: string
                   timeout:
                     type: string

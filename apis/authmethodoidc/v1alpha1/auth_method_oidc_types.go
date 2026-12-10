@@ -45,6 +45,9 @@ type AuthMethodOidcParameters struct {
 	// Force sub-claims enforcement
 	// +optional
 	ForceSubClaims *bool `json:"force_sub_claims,omitempty"`
+	// Akeyless Gateway URL (Configuration Management port). Relevant only when working with Gateway mode
+	// +optional
+	GatewayUrl *string `json:"gateway_url,omitempty"`
 	// Gateway CIDR whitelist
 	// +optional
 	GwBoundIps *string `json:"gw_bound_ips,omitempty"`
@@ -58,6 +61,9 @@ type AuthMethodOidcParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
+	// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
+	// +optional
+	Owner *string `json:"owner,omitempty"`
 	// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
 	// +optional
 	ProductType *string `json:"product_type,omitempty"`
@@ -67,6 +73,18 @@ type AuthMethodOidcParameters struct {
 	// Prefix for required scopes
 	// +optional
 	RequiredScopesPrefix *string `json:"required_scopes_prefix,omitempty"`
+	// Access ID of the API Key auth method the IdP uses as the SCIM bearer
+	// +optional
+	ScimBearerAccessId *string `json:"scim_bearer_access_id,omitempty"`
+	// Enable SCIM provisioning for this auth method [true/false]
+	// +optional
+	ScimEnabled *string `json:"scim_enabled,omitempty"`
+	// Where the IdP reaches the SCIM endpoint [public/private]. public is served by Akeyless, private by your own Akeyless Gateway
+	// +optional
+	ScimEndpoint *string `json:"scim_endpoint,omitempty"`
+	// URL of the Akeyless Gateway that serves the SCIM endpoint to the IdP, for example https://gateway.example.com:8000. Required for the private endpoint
+	// +optional
+	ScimGatewayUrl *string `json:"scim_gateway_url,omitempty"`
 	// Delimiters for subclaim splitting
 	// +optional
 	SubclaimsDelimiters *string `json:"subclaims_delimiters,omitempty"`

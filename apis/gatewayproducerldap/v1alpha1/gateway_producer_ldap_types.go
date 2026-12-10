@@ -26,6 +26,12 @@ type GatewayProducerLdapParameters struct {
 	// Protection from accidental deletion of this object [true/false]
 	// +optional
 	DeleteProtection *string `json:"delete_protection,omitempty"`
+	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// +optional
+	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
+	// Turns on AI Quorum checks for this item.
+	// +optional
+	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// Externally provided username [true/false]
 	// +optional
 	ExternalUsername *string `json:"external_username,omitempty"`
@@ -69,9 +75,9 @@ type GatewayProducerLdapParameters struct {
 	// RD Gateway server
 	// +optional
 	SecureAccessRdGatewayServer *string `json:"secure_access_rd_gateway_server,omitempty"`
-	// If set, dry-run will be skipped
+	// If set, dry-run will be skipped [true/false]
 	// +optional
-	SkipDryRun *string `json:"skip_dry_run,omitempty"`
+	SkipDryRun *bool `json:"skip_dry_run,omitempty"`
 	// Add tags attached to this object
 	// +optional
 	Tags *string `json:"tags,omitempty"`
