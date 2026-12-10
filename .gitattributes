@@ -1,0 +1,7 @@
+iac-forge.lock linguist-generated=true
+apis/** linguist-generated=true
+cmd/** linguist-generated=true
+internal/** linguist-generated=true
+package/** linguist-generated=true
+helm/** linguist-generated=true
+go.mod linguist-generated=true

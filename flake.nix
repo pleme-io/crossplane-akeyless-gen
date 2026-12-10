@@ -3,11 +3,27 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     flake-utils.url = "github:numtide/flake-utils";
+    iac-forge-cli.url = "github:pleme-io/iac-forge-cli";
+    akeyless-terraform-resources = {
+      url = "github:pleme-io/akeyless-terraform-resources";
+      flake = false;
+    };
   };
-  outputs = { self, nixpkgs, flake-utils }:
+  outputs = { self, nixpkgs, flake-utils, iac-forge-cli, akeyless-terraform-resources }:
     flake-utils.lib.eachDefaultSystem (system:
-      let pkgs = import nixpkgs { inherit system; };
+      let
+        pkgs = import nixpkgs { inherit system; };
+        surface = iac-forge-cli.lib.surface {
+          inherit pkgs;
+          backend = "crossplane";
+          source = akeyless-terraform-resources;
+          src = self;
+          seams = [ "go.mod" ];
+        };
       in {
+        checks.generation = surface.check;
+        apps.generate = surface.app;
+
         packages.default = pkgs.buildGoModule {
           pname = "crossplane-akeyless";
           version = "0.1.0";
