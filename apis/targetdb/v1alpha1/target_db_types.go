@@ -97,9 +97,22 @@ type TargetDbParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
+	// Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+	// +optional
+	OracleFailoverTimeout *int64 `json:"oracle_failover_timeout,omitempty"`
 	// Oracle service name
 	// +optional
 	OracleServiceName *string `json:"oracle_service_name,omitempty"`
+	// Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+	// +optional
+	OracleStandbyHost *string `json:"oracle_standby_host,omitempty"`
+	// +optional
+	OracleStandbyPort *string `json:"oracle_standby_port,omitempty"`
+	// Remove the standby and return the target to Single Host mode (update only).
+	// +optional
+	OracleStandbyRemove *bool `json:"oracle_standby_remove,omitempty"`
+	// +optional
+	OracleStandbyService *string `json:"oracle_standby_service,omitempty"`
 	// Oracle Wallet login type (password/mtls)
 	// +optional
 	OracleWalletLoginType *string `json:"oracle_wallet_login_type,omitempty"`

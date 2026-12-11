@@ -125,8 +125,22 @@ spec:
                   name:
                     description: Target name (immutable)
                     type: string
+                  oracle_failover_timeout:
+                    description: Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+                    format: int64
+                    type: integer
                   oracle_service_name:
                     description: Oracle service name
+                    type: string
+                  oracle_standby_host:
+                    description: Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+                    type: string
+                  oracle_standby_port:
+                    type: string
+                  oracle_standby_remove:
+                    description: Remove the standby and return the target to Single Host mode (update only).
+                    type: boolean
+                  oracle_standby_service:
                     type: string
                   oracle_wallet_login_type:
                     description: Oracle Wallet login type (password/mtls)
@@ -324,8 +338,22 @@ spec:
                   name:
                     description: Target name
                     type: string
+                  oracle_failover_timeout:
+                    description: Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+                    format: int64
+                    type: integer
                   oracle_service_name:
                     description: Oracle service name
+                    type: string
+                  oracle_standby_host:
+                    description: Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+                    type: string
+                  oracle_standby_port:
+                    type: string
+                  oracle_standby_remove:
+                    description: Remove the standby and return the target to Single Host mode (update only).
+                    type: boolean
+                  oracle_standby_service:
                     type: string
                   oracle_wallet_login_type:
                     description: Oracle Wallet login type (password/mtls)

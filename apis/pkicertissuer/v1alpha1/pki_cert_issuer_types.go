@@ -127,12 +127,18 @@ type PkiCertIssuerParameters struct {
 	// Province for issued certificate
 	// +optional
 	Province *string `json:"province,omitempty"`
-	// SCEP challenge type. Only static is supported in this stage
+	// Existing Azure target to associate in dynamic mode
+	// +optional
+	ScepAzureTarget *string `json:"scep_azure_target,omitempty"`
+	// SCEP challenge type. Supported values: static and dynamic
 	// +optional
 	ScepChallengeType *string `json:"scep_challenge_type,omitempty"`
 	// SCEP static challenge password. Request-only; never returned by Describe
 	// +optional
 	ScepPassword *string `json:"scep_password,omitempty"`
+	// SCEP RA key name (intune mode only)
+	// +optional
+	ScepRaKeyName *string `json:"scep_ra_key_name,omitempty"`
 	// Number of days before expiration to renew certificates
 	// +optional
 	ScheduledRenew *int64 `json:"scheduled_renew,omitempty"`

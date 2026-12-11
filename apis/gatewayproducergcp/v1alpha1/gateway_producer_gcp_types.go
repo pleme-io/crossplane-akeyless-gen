@@ -11,7 +11,7 @@ import (
 type GatewayProducerGcpParameters struct {
 	// +optional
 	AccessType *string `json:"access_type,omitempty"`
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	// +optional
 	AraEnabled *bool `json:"ara_enabled,omitempty"`
 	// Customize how temporary usernames are generated using go template
@@ -20,10 +20,10 @@ type GatewayProducerGcpParameters struct {
 	// Protection from accidental deletion of this object [true/false]
 	// +optional
 	DeleteProtection *string `json:"delete_protection,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	// +optional
 	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	// +optional
 	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)
@@ -46,7 +46,7 @@ type GatewayProducerGcpParameters struct {
 	// Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)
 	// +optional
 	GcpTokenScopes *string `json:"gcp_token_scopes,omitempty"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	// +optional
 	InputRule *string `json:"input_rule,omitempty"`
 	// Additional custom fields to associate with the item
@@ -56,7 +56,7 @@ type GatewayProducerGcpParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	// +optional
 	OutputRule *string `json:"output_rule,omitempty"`
 	// Dynamic producer encryption key

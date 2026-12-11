@@ -14,7 +14,7 @@ type GatewayProducerRdpParameters struct {
 	// AllowUserExtendSession
 	// +optional
 	AllowUserExtendSession *int64 `json:"allow_user_extend_session,omitempty"`
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	// +optional
 	AraEnabled *bool `json:"ara_enabled,omitempty"`
 	// Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
@@ -26,10 +26,10 @@ type GatewayProducerRdpParameters struct {
 	// Protection from accidental deletion of this object [true/false]
 	// +optional
 	DeleteProtection *string `json:"delete_protection,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	// +optional
 	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	// +optional
 	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
@@ -41,7 +41,7 @@ type GatewayProducerRdpParameters struct {
 	// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
 	// +optional
 	HostProvider *string `json:"host_provider,omitempty"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	// +optional
 	InputRule *string `json:"input_rule,omitempty"`
 	// Additional custom fields to associate with the item
@@ -51,7 +51,7 @@ type GatewayProducerRdpParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	// +optional
 	OutputRule *string `json:"output_rule,omitempty"`
 	// The length of the password to be generated

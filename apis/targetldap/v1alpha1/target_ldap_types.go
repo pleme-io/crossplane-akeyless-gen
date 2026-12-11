@@ -15,6 +15,9 @@ type TargetLdapParameters struct {
 	// LDAP bind DN password
 	// +kubebuilder:validation:Required
 	BindDnPassword string `json:"bind_dn_password"`
+	// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+	// +optional
+	CustomField *string `json:"custom_field,omitempty"`
 	// Enable delete protection
 	// +optional
 	DeleteProtection *bool `json:"delete_protection,omitempty"`

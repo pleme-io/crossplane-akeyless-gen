@@ -11,7 +11,10 @@ import (
 type GatewayProducerAwsParameters struct {
 	// +optional
 	AccessMode *string `json:"access_mode,omitempty"`
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+	// deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10). Admin credentials rotation interval (days)
+	// +optional
+	AdminRotationIntervalDays *int64 `json:"admin_rotation_interval_days,omitempty"`
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	// +optional
 	AraEnabled *bool `json:"ara_enabled,omitempty"`
 	// Access Key ID
@@ -44,13 +47,16 @@ type GatewayProducerAwsParameters struct {
 	// Protection from accidental deletion of this object [true/false]
 	// +optional
 	DeleteProtection *string `json:"delete_protection,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10). Automatic admin credentials rotation
+	// +optional
+	EnableAdminRotation *bool `json:"enable_admin_rotation,omitempty"`
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	// +optional
 	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	// +optional
 	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	// +optional
 	InputRule *string `json:"input_rule,omitempty"`
 	// Additional custom fields to associate with the item
@@ -60,7 +66,7 @@ type GatewayProducerAwsParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	// +optional
 	OutputRule *string `json:"output_rule,omitempty"`
 	// The length of the password to be generated

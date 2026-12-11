@@ -15,6 +15,9 @@ type TargetAwsParameters struct {
 	// AWS access key ID
 	// +kubebuilder:validation:Required
 	AccessKeyId string `json:"access_key_id"`
+	// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+	// +optional
+	CustomField *string `json:"custom_field,omitempty"`
 	// Protection from accidental deletion of this object [true/false]
 	// +optional
 	DeleteProtection *string `json:"delete_protection,omitempty"`

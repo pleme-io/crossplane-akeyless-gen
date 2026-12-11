@@ -45,9 +45,7 @@ spec:
                     format: int64
                     type: integer
                   ara_enabled:
-                    description: |-
-                      Enable or disable Agentic Runtime Authority rule enforcement for this item.
-                      Mirrors commands.AgenticRulesParams.AraEnabled.
+                    description: Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
                     type: boolean
                   block_parent_target_access:
                     description: Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
@@ -59,12 +57,10 @@ spec:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
                   enable_agentic_runtime_authority:
-                    description: |-
-                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
-                      shipped first and stays as an undocumented alias.
+                    description: Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
                     type: boolean
                   enable_ai_quorum:
-                    description: Turns on AI Quorum checks for this item.
+                    description: Deprecated, use update-item. Turns on AI Quorum checks for this item.
                     type: boolean
                   fixed_user_claim_keyname:
                     description: For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
@@ -76,10 +72,7 @@ spec:
                     description: Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
                     type: string
                   input_rule:
-                    description: |-
-                      Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-                      Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-                      cannot embed it (different package, different struct layout).
+                    description: Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
                     items:
                       type: string
                     type: array
@@ -92,7 +85,7 @@ spec:
                     description: Dynamic secret name (immutable)
                     type: string
                   output_rule:
-                    description: Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+                    description: Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
                     items:
                       type: string
                     type: array
@@ -230,9 +223,7 @@ spec:
                     format: int64
                     type: integer
                   ara_enabled:
-                    description: |-
-                      Enable or disable Agentic Runtime Authority rule enforcement for this item.
-                      Mirrors commands.AgenticRulesParams.AraEnabled.
+                    description: Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
                     type: boolean
                   block_parent_target_access:
                     description: Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
@@ -244,12 +235,10 @@ spec:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
                   enable_agentic_runtime_authority:
-                    description: |-
-                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
-                      shipped first and stays as an undocumented alias.
+                    description: Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
                     type: boolean
                   enable_ai_quorum:
-                    description: Turns on AI Quorum checks for this item.
+                    description: Deprecated, use update-item. Turns on AI Quorum checks for this item.
                     type: boolean
                   fixed_user_claim_keyname:
                     description: For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
@@ -261,10 +250,7 @@ spec:
                     description: Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
                     type: string
                   input_rule:
-                    description: |-
-                      Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-                      Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-                      cannot embed it (different package, different struct layout).
+                    description: Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
                     items:
                       type: string
                     type: array
@@ -277,7 +263,7 @@ spec:
                     description: Dynamic secret name
                     type: string
                   output_rule:
-                    description: Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+                    description: Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
                     items:
                       type: string
                     type: array

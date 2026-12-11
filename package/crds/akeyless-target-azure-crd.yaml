@@ -50,6 +50,11 @@ spec:
                   connection_type:
                     description: Type of connection [credentials/cloud-identity]
                     type: string
+                  custom_field:
+                    additionalProperties:
+                      type: string
+                    description: 'Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2'
+                    type: object
                   delete_protection:
                     description: Enable delete protection
                     type: boolean
@@ -166,6 +171,11 @@ spec:
                   connection_type:
                     description: Type of connection [credentials/cloud-identity]
                     type: string
+                  custom_field:
+                    additionalProperties:
+                      type: string
+                    description: 'Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2'
+                    type: object
                   delete_protection:
                     description: Enable delete protection
                     type: boolean

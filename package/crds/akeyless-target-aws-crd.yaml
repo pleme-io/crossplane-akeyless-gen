@@ -44,6 +44,11 @@ spec:
                   access_key_id:
                     description: AWS access key ID [sensitive]
                     type: string
+                  custom_field:
+                    additionalProperties:
+                      type: string
+                    description: 'Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2'
+                    type: object
                   delete_protection:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
@@ -156,6 +161,11 @@ spec:
                   access_key_id:
                     description: AWS access key ID
                     type: string
+                  custom_field:
+                    additionalProperties:
+                      type: string
+                    description: 'Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2'
+                    type: object
                   delete_protection:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string

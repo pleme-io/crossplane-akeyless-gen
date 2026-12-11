@@ -12,7 +12,7 @@ type GatewayProducerCustomParameters struct {
 	// Define rotation interval in days
 	// +optional
 	AdminRotationIntervalDays *int64 `json:"admin_rotation_interval_days,omitempty"`
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	// +optional
 	AraEnabled *bool `json:"ara_enabled,omitempty"`
 	// URL of an endpoint that implements /sync/create method, for example https://webhook.example.com/sync/create
@@ -24,13 +24,13 @@ type GatewayProducerCustomParameters struct {
 	// Should admin credentials be rotated
 	// +optional
 	EnableAdminRotation *bool `json:"enable_admin_rotation,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	// +optional
 	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	// +optional
 	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	// +optional
 	InputRule *string `json:"input_rule,omitempty"`
 	// Additional custom fields to associate with the item
@@ -40,7 +40,7 @@ type GatewayProducerCustomParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	// +optional
 	OutputRule *string `json:"output_rule,omitempty"`
 	// Secret payload to be sent with each create/revoke webhook request

@@ -40,10 +40,12 @@ spec:
                 properties:
                   access_mode:
                     type: string
+                  admin_rotation_interval_days:
+                    description: 'deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10). Admin credentials rotation interval (days)'
+                    format: int64
+                    type: integer
                   ara_enabled:
-                    description: |-
-                      Enable or disable Agentic Runtime Authority rule enforcement for this item.
-                      Mirrors commands.AgenticRulesParams.AraEnabled.
+                    description: Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
                     type: boolean
                   aws_access_key_id:
                     description: Access Key ID
@@ -75,19 +77,17 @@ spec:
                   delete_protection:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
+                  enable_admin_rotation:
+                    description: 'deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10). Automatic admin credentials rotation'
+                    type: boolean
                   enable_agentic_runtime_authority:
-                    description: |-
-                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
-                      shipped first and stays as an undocumented alias.
+                    description: Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
                     type: boolean
                   enable_ai_quorum:
-                    description: Turns on AI Quorum checks for this item.
+                    description: Deprecated, use update-item. Turns on AI Quorum checks for this item.
                     type: boolean
                   input_rule:
-                    description: |-
-                      Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-                      Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-                      cannot embed it (different package, different struct layout).
+                    description: Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
                     items:
                       type: string
                     type: array
@@ -100,7 +100,7 @@ spec:
                     description: Dynamic secret name (immutable)
                     type: string
                   output_rule:
-                    description: Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+                    description: Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
                     items:
                       type: string
                     type: array
@@ -216,9 +216,7 @@ spec:
                   access_mode:
                     type: string
                   ara_enabled:
-                    description: |-
-                      Enable or disable Agentic Runtime Authority rule enforcement for this item.
-                      Mirrors commands.AgenticRulesParams.AraEnabled.
+                    description: Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
                     type: boolean
                   aws_access_key_id:
                     description: Access Key ID
@@ -251,18 +249,13 @@ spec:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
                   enable_agentic_runtime_authority:
-                    description: |-
-                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
-                      shipped first and stays as an undocumented alias.
+                    description: Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
                     type: boolean
                   enable_ai_quorum:
-                    description: Turns on AI Quorum checks for this item.
+                    description: Deprecated, use update-item. Turns on AI Quorum checks for this item.
                     type: boolean
                   input_rule:
-                    description: |-
-                      Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-                      Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-                      cannot embed it (different package, different struct layout).
+                    description: Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
                     items:
                       type: string
                     type: array
@@ -275,7 +268,7 @@ spec:
                     description: Dynamic secret name
                     type: string
                   output_rule:
-                    description: Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+                    description: Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
                     items:
                       type: string
                     type: array

@@ -39,20 +39,16 @@ spec:
               forProvider:
                 properties:
                   ara_enabled:
-                    description: |-
-                      Enable or disable Agentic Runtime Authority rule enforcement for this item.
-                      Mirrors commands.AgenticRulesParams.AraEnabled.
+                    description: Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
                     type: boolean
                   delete_protection:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
                   enable_agentic_runtime_authority:
-                    description: |-
-                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
-                      shipped first and stays as an undocumented alias.
+                    description: Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
                     type: boolean
                   enable_ai_quorum:
-                    description: Turns on AI Quorum checks for this item.
+                    description: Deprecated, use update-item. Turns on AI Quorum checks for this item.
                     type: boolean
                   github_app_id:
                     description: Github app id
@@ -65,10 +61,7 @@ spec:
                     description: Base URL
                     type: string
                   input_rule:
-                    description: |-
-                      Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-                      Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-                      cannot embed it (different package, different struct layout).
+                    description: Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
                     items:
                       type: string
                     type: array
@@ -91,7 +84,7 @@ spec:
                     description: Dynamic secret name (immutable)
                     type: string
                   output_rule:
-                    description: Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+                    description: Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
                     items:
                       type: string
                     type: array
@@ -185,20 +178,16 @@ spec:
               atProvider:
                 properties:
                   ara_enabled:
-                    description: |-
-                      Enable or disable Agentic Runtime Authority rule enforcement for this item.
-                      Mirrors commands.AgenticRulesParams.AraEnabled.
+                    description: Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
                     type: boolean
                   delete_protection:
                     description: Protection from accidental deletion of this object [true/false]
                     type: string
                   enable_agentic_runtime_authority:
-                    description: |-
-                      EnableAra is the documented spelling of AraEnabled; --ara-enabled
-                      shipped first and stays as an undocumented alias.
+                    description: Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
                     type: boolean
                   enable_ai_quorum:
-                    description: Turns on AI Quorum checks for this item.
+                    description: Deprecated, use update-item. Turns on AI Quorum checks for this item.
                     type: boolean
                   github_app_id:
                     description: Github app id
@@ -211,10 +200,7 @@ spec:
                     description: Base URL
                     type: string
                   input_rule:
-                    description: |-
-                      Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-                      Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-                      cannot embed it (different package, different struct layout).
+                    description: Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
                     items:
                       type: string
                     type: array
@@ -237,7 +223,7 @@ spec:
                     description: Dynamic secret name
                     type: string
                   output_rule:
-                    description: Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+                    description: Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
                     items:
                       type: string
                     type: array

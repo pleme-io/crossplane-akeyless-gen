@@ -158,11 +158,17 @@ spec:
                   province:
                     description: Province for issued certificate
                     type: string
+                  scep_azure_target:
+                    description: Existing Azure target to associate in dynamic mode
+                    type: string
                   scep_challenge_type:
-                    description: SCEP challenge type. Only static is supported in this stage
+                    description: 'SCEP challenge type. Supported values: static and dynamic'
                     type: string
                   scep_password:
                     description: SCEP static challenge password. Request-only; never returned by Describe
+                    type: string
+                  scep_ra_key_name:
+                    description: SCEP RA key name (intune mode only)
                     type: string
                   scheduled_renew:
                     description: Number of days before expiration to renew certificates
@@ -374,11 +380,17 @@ spec:
                   province:
                     description: Province for issued certificate
                     type: string
+                  scep_azure_target:
+                    description: Existing Azure target to associate in dynamic mode
+                    type: string
                   scep_challenge_type:
-                    description: SCEP challenge type. Only static is supported in this stage
+                    description: 'SCEP challenge type. Supported values: static and dynamic'
                     type: string
                   scep_password:
                     description: SCEP static challenge password. Request-only; never returned by Describe
+                    type: string
+                  scep_ra_key_name:
+                    description: SCEP RA key name (intune mode only)
                     type: string
                   scheduled_renew:
                     description: Number of days before expiration to renew certificates

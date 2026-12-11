@@ -9,7 +9,7 @@ import (
 
 // RotatedSecretSplunkParameters defines the desired state of the resource.
 type RotatedSecretSplunkParameters struct {
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	// +optional
 	AraEnabled *bool `json:"ara_enabled,omitempty"`
 	// Token audience for Splunk token creation (required for rotator-type=token)
@@ -21,16 +21,19 @@ type RotatedSecretSplunkParameters struct {
 	// Whether to automatically rotate every rotation-interval days [true/false]
 	// +optional
 	AutoRotate *string `json:"auto_rotate,omitempty"`
+	// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+	// +optional
+	CustomField *string `json:"custom_field,omitempty"`
 	// Enable delete protection
 	// +optional
 	DeleteProtection *bool `json:"delete_protection,omitempty"`
 	// Description of the object
 	// +optional
 	Description *string `json:"description,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	// +optional
 	EnableAgenticRuntimeAuthority *bool `json:"enable_agentic_runtime_authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	// +optional
 	EnableAiQuorum *bool `json:"enable_ai_quorum,omitempty"`
 	// Token expiration date in YYYY-MM-DD format (required for rotator-type=token when manual rotation is selected and no existing token is provided). Time will be set to 00:00 UTC.
@@ -42,7 +45,7 @@ type RotatedSecretSplunkParameters struct {
 	// Splunk HEC input name to manage  (required for rotator-type=hec-token)
 	// +optional
 	HecTokenName *string `json:"hec_token_name,omitempty"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	// +optional
 	InputRule *string `json:"input_rule,omitempty"`
 	// Encryption key name for the secret value
@@ -61,7 +64,7 @@ type RotatedSecretSplunkParameters struct {
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="field is immutable"
 	Name string `json:"name"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	// +optional
 	OutputRule *string `json:"output_rule,omitempty"`
 	// Length of the password to be generated

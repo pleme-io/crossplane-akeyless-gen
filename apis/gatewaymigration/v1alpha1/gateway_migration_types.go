@@ -231,7 +231,7 @@ type GatewayMigrationParameters struct {
 	// Target location in Akeyless for imported secrets
 	// +kubebuilder:validation:Required
 	TargetLocation string `json:"target_location"`
-	// Name of existing target to use to create the migration
+	// Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)
 	// +optional
 	TargetName *string `json:"target_name,omitempty"`
 	// Migration type (hashi/aws/gcp/k8s/azure_kv/conjur/active_directory/server_inventory/certificate)
